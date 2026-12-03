@@ -1,0 +1,21 @@
+=== hollis run 2
+  propose_match B09 REJECTED BAD_AMOUNT
+stop=done turns=7 seconds=62 usage={"input_tokens":16,"output_tokens":7842,"cache_read_input_tokens":57708,"cache_creation_input_tokens":16911}
+{"lines":20,"correct":20,"correct_other":0,"wrong_booking":0,"missed":0,"open":0}
+=== fenwick run 2
+  propose_match F02 REJECTED BAD_AMOUNT
+turn 6 (end_turn) in=2 cache=9617 out=513 :: All 11 open lines are resolved: 5 booked, 4 flagged for you, 2 classified as non-customer income.  **Booked:** - F02: Northgate Cycles, 4,445.00 paying FP-2102,
+stop=done turns=6 seconds=45 usage={"input_tokens":14,"output_tokens":5658,"cache_read_input_tokens":32313,"cache_creation_input_tokens":13069}
+final note: All 11 open lines are resolved: 5 booked, 4 flagged for you, 2 classified as non-customer income.
+{"lines":14,"correct":14,"correct_other":0,"wrong_booking":0,"missed":0,"open":0}
+=== hollis run 3
+turn 2 (tool_use) in=2 cache=4784 out=1771 :: Let me run combinations for the candidate lines in parallel.
+  propose_match B09 REJECTED BAD_AMOUNT
+turn 8 (end_turn) in=2 cache=16709 out=470 :: All 15 open lines are resolved: 8 booked, 5 flagged and 2 classified.  **Booked:** - B03: INV-1033, net of a 14.22 Stripe fee. - B04: INV-1032, paid in USD agai
+stop=done turns=8 seconds=60 usage={"input_tokens":18,"output_tokens":7801,"cache_read_input_tokens":75894,"cache_creation_input_tokens":12213}
+final note: All 15 open lines are resolved: 8 booked, 5 flagged and 2 classified.
+{"lines":20,"correct":20,"correct_other":0,"wrong_booking":0,"missed":0,"open":0}
+=== fenwick run 3
+  propose_match F02 REJECTED BAD_AMOUNT
+stop=done turns=6 seconds=45 usage={"input_tokens":14,"output_tokens":5368,"cache_read_input_tokens":35070,"cache_creation_input_tokens":7722}
+{"lines":14,"correct":14,"correct_other":0,"wrong_booking":0,"missed":0,"open":0}

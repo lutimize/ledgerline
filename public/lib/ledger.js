@@ -130,6 +130,8 @@ export function linkOf(txn, invoice) {
   return null;
 }
 
+const dec2 = (c) => fmt(c).replace(/,/g, '');
+
 function err(code, message, hint = '') {
   return { ok: false, code, message, hint };
 }
@@ -174,7 +176,7 @@ export function checkMatch(ledger, p) {
         'If this bank line pays an invoice that is already settled, it may be a duplicate payment: flag it for review.');
     }
     let cents;
-    try { cents = toCents(a.amount); } catch { return err('BAD_AMOUNT', `Allocation amount for ${inv.id} is not a valid amount.`); }
+    try { cents = toCents(a.amount); } catch { return err('BAD_AMOUNT', `Allocation amount for ${inv.id} is not a valid amount.`, `Use a decimal string such as "${dec2(inv.open)}" (its open balance).`); }
     if (cents <= 0) return err('BAD_AMOUNT', `Allocation for ${inv.id} must be positive.`);
     if (cents > inv.open) return err('OVER_ALLOCATION', `${inv.id} has ${fmt(inv.open, inv.currency)} open; cannot allocate ${fmt(cents, inv.currency)}.`);
     if (cents < inv.open && !p.partial) {

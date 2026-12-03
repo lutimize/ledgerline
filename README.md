@@ -4,7 +4,7 @@
 
 Ledgerline reconciles a bank statement against open customer invoices. Deterministic rules book the obvious lines, a Claude agent works through the messy residue with seven tools, and every booking, from rules or from the agent, has to pass one deterministic verifier before it touches the books.
 
-- Live site: https://ledgerline.vercel.app
+- Live site: https://ledgerline-rose-nu.vercel.app
 - Built for the Zyrelyx Global AI Hackathon (Dec 1 to Dec 7, 2026). All code in this repository was written during the sprint.
 
 ## Why
@@ -66,10 +66,10 @@ Two fictional datasets with answer keys in `public/samples/*/expected.json`. `ho
 
 | Dataset | Inflow lines | Rules only | Rules + agent (recorded run) | Wrong bookings |
 |---|---|---|---|---|
-| hollis (demo) | 20 | 5 resolved, 15 open | 20 / 20 correct, 7 turns, 60 s | 0 |
-| fenwick (held-out) | 14 | 3 resolved, 11 open | 14 / 14 correct, 5 turns, 44 s | 0 |
+| hollis (demo) | 20 | 5 resolved, 15 open | 20 / 20 correct in 3 of 3 runs (5 to 7 turns, 54 to 59 s) | 0 |
+| fenwick (held-out) | 14 | 3 resolved, 11 open | 14 / 14 correct in 3 of 3 runs (5 turns, 41 to 56 s) | 0 |
 
-"Correct" means the right invoices were booked, or the line was flagged / classified the way the answer key says. In the hollis run the verifier rejected one proposal (the model sent a placeholder amount, `BAD_AMOUNT`); the agent fixed it on the next turn. Repeat runs are in `eval/repeat-runs.log`. These are small synthetic files that I wrote; they show the mechanism works, not a production accuracy figure.
+"Correct" means the right invoices were booked, or the line was flagged / classified the way the answer key says. Logs: `eval/runs.log` (current tools; the first run of each set is the recording the site replays). `eval/runs-v1-tools.log` holds two earlier runs per set made before `find_combinations` returned per-invoice amounts: also all correct, but in each the model first sent a placeholder amount for a multi-invoice bundle and the verifier rejected it (`BAD_AMOUNT`) until the agent resent real figures. These are small synthetic files that I wrote; they show the mechanism works, not a production accuracy figure.
 
 ## Run it
 

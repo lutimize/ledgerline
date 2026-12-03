@@ -1,0 +1,27 @@
+=== hollis recorded run (saved)
+turn 7 (end_turn) in=2 cache=16534 out=619 :: I resolved all 15 open bank lines: 8 booked, 5 flagged for review and 2 marked as not invoice payments.  **Booked (all accepted by the verifier):** - B03: Moss 
+stop=done turns=7 seconds=59 usage={"input_tokens":16,"output_tokens":7400,"cache_read_input_tokens":66298,"cache_creation_input_tokens":12001}
+final note: I resolved all 15 open bank lines: 8 booked, 5 flagged for review and 2 marked as not invoice payments.
+{"lines":20,"correct":20,"correct_other":0,"wrong_booking":0,"missed":0,"open":0}
+saved public/runs/hollis.json
+=== fenwick recorded run (saved)
+stop=done turns=5 seconds=41 usage={"input_tokens":12,"output_tokens":5073,"cache_read_input_tokens":29366,"cache_creation_input_tokens":7207}
+{"lines":14,"correct":14,"correct_other":0,"wrong_booking":0,"missed":0,"open":0}
+saved public/runs/fenwick.json
+=== hollis run 2
+turn 2 (tool_use) in=2 cache=4784 out=1604 :: Let me run combinations for many lines in parallel.
+turn 5 (end_turn) in=2 cache=10934 out=551 :: All 15 open lines are resolved.  **Booked (8, all accepted by the verifier):** - B03 paid Moss Lane INV-1033 after a 14.22 Stripe fee. - B04 paid Oberlin INV-10
+stop=done turns=5 seconds=54 usage={"input_tokens":12,"output_tokens":7267,"cache_read_input_tokens":33070,"cache_creation_input_tokens":11554}
+final note: All 15 open lines are resolved.
+{"lines":20,"correct":20,"correct_other":0,"wrong_booking":0,"missed":0,"open":0}
+=== fenwick run 2
+stop=done turns=5 seconds=56 usage={"input_tokens":12,"output_tokens":5008,"cache_read_input_tokens":30215,"cache_creation_input_tokens":7371}
+{"lines":14,"correct":14,"correct_other":0,"wrong_booking":0,"missed":0,"open":0}
+=== hollis run 3
+stop=done turns=5 seconds=54 usage={"input_tokens":12,"output_tokens":7161,"cache_read_input_tokens":37679,"cache_creation_input_tokens":11214}
+{"lines":20,"correct":20,"correct_other":0,"wrong_booking":0,"missed":0,"open":0}
+=== fenwick run 3
+turn 5 (end_turn) in=2 cache=10835 out=520 :: All 11 open inflows are now resolved. The verifier accepted five bookings, four lines are flagged for you, and two weren't customer payments.  **Booked:** - **F
+stop=done turns=5 seconds=50 usage={"input_tokens":12,"output_tokens":5640,"cache_read_input_tokens":29665,"cache_creation_input_tokens":7880}
+final note: All 11 open inflows are now resolved. The verifier accepted five bookings, four lines are flagged for you, and two weren't customer payments.
+{"lines":14,"correct":14,"correct_other":0,"wrong_booking":0,"missed":0,"open":0}

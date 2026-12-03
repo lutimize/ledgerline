@@ -75,7 +75,7 @@ function findCombinations(ledger, { transaction_id, invoice_ids, max_invoices })
     };
     walk(0, [], 0);
     for (const { chosen, sum } of sets) {
-      const row = { invoice_ids: chosen.map((i) => i.id), customers: [...new Set(chosen.map((i) => i.customer))], currency: cur, invoices_total: dec(sum) };
+      const row = { invoice_ids: chosen.map((i) => i.id), allocations: chosen.map((i) => ({ invoice_id: i.id, amount: dec(i.open) })), customers: [...new Set(chosen.map((i) => i.customer))], currency: cur, invoices_total: dec(sum) };
       const linked = chosen.every((i) => linkOf(txn, i));
       if (ref) {
         const implied = sum / txn.amount;
