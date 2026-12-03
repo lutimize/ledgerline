@@ -1,0 +1,101 @@
+{
+  "B01": {
+    "match": [
+      "INV-1031"
+    ]
+  },
+  "B02": {
+    "match": [
+      "INV-1034",
+      "INV-1035",
+      "INV-1036"
+    ]
+  },
+  "B03": {
+    "match": [
+      "INV-1033"
+    ],
+    "fee": true
+  },
+  "B04": {
+    "match": [
+      "INV-1032"
+    ]
+  },
+  "B05": {
+    "match": [
+      "INV-1037"
+    ]
+  },
+  "B06": {
+    "match": [
+      "INV-1049"
+    ],
+    "partial": true
+  },
+  "B07": {
+    "review": "ambiguous"
+  },
+  "B08": {
+    "match": [
+      "INV-1041"
+    ]
+  },
+  "B09": {
+    "match": [
+      "INV-1042",
+      "INV-1043"
+    ]
+  },
+  "B10": {
+    "match": [
+      "INV-1046"
+    ],
+    "fee": true
+  },
+  "B11": {
+    "match": [
+      "INV-1044"
+    ],
+    "fee": true
+  },
+  "B12": {
+    "review": "duplicate_payment"
+  },
+  "B13": {
+    "non_invoice": "interest"
+  },
+  "B14": {
+    "non_invoice": "internal_transfer"
+  },
+  "B15": {
+    "review": "unknown_payer"
+  },
+  "B16": {
+    "match": [
+      "INV-1047"
+    ]
+  },
+  "B17": {
+    "match": [
+      "INV-1048"
+    ]
+  },
+  "B18": {
+    "match": [
+      "INV-1038"
+    ]
+  },
+  "B19": {
+    "review": "overpayment"
+  },
+  "B20": {
+    "outflow": true
+  },
+  "B21": {
+    "outflow": true
+  },
+  "B22": {
+    "review": "unknown_payer"
+  }
+}

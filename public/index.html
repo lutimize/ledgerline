@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ledgerline: bank reconciliation agent</title>
+  <meta name="description" content="Ledgerline reconciles a bank statement against open invoices. Rules book the obvious lines, a Claude agent works the rest, and a deterministic verifier must accept every booking.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="vendor/geist/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/phosphor/style.css">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="./" aria-label="Ledgerline home">
+        <img src="favicon.svg" alt="" width="26" height="26">
+        <span>Ledgerline</span>
+      </a>
+      <nav class="top-links" aria-label="Project links">
+        <a href="#how"><i class="ph ph-path" aria-hidden="true"></i>How it works</a>
+        <a href="https://github.com/lutimize/ledgerline" rel="noopener"><i class="ph ph-github-logo" aria-hidden="true"></i>Source</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro wrap">
+      <div class="intro-copy">
+        <h1>The agent proposes.<br>The ledger decides.</h1>
+        <p class="lede">Ledgerline reconciles a bank statement against open invoices. Rules book the obvious lines, a Claude agent works the messy ones, and every booking must pass a deterministic verifier.</p>
+      </div>
+      <div class="controls" aria-label="Run controls">
+        <label class="field">
+          <span class="field-label">Dataset</span>
+          <select id="dataset"></select>
+        </label>
+        <div class="upload" id="upload" hidden>
+          <label class="file"><span class="field-label">bank.csv</span><input type="file" id="f-bank" accept=".csv,text/csv"></label>
+          <label class="file"><span class="field-label">invoices.csv</span><input type="file" id="f-inv" accept=".csv,text/csv"></label>
+          <label class="file"><span class="field-label">fx.csv (optional)</span><input type="file" id="f-fx" accept=".csv,text/csv"></label>
+          <p class="hint">Files stay in this browser. Only the lines the agent looks at are sent to the model. Column format: see the sample files below.</p>
+        </div>
+        <div class="buttons">
+          <button id="btn-replay" class="btn primary" type="button"><i class="ph ph-play" aria-hidden="true"></i>Replay recorded run</button>
+          <button id="btn-live" class="btn" type="button"><i class="ph ph-lightning" aria-hidden="true"></i>Run agent live</button>
+          <button id="btn-rules" class="btn ghost" type="button"><i class="ph ph-list-checks" aria-hidden="true"></i>Rules only</button>
+          <button id="btn-reset" class="btn ghost icon" type="button" aria-label="Reset"><i class="ph ph-arrow-counter-clockwise" aria-hidden="true"></i></button>
+        </div>
+        <details class="byok" id="byok">
+          <summary><i class="ph ph-key" aria-hidden="true"></i><span id="byok-label">Use your own Anthropic key</span></summary>
+          <label class="field">
+            <span class="field-label">API key</span>
+            <input type="password" id="api-key" autocomplete="off" spellcheck="false" placeholder="sk-ant-...">
+          </label>
+          <p class="hint">Kept in this tab's memory only and sent with each agent step. Never stored or logged.</p>
+        </details>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="stats wrap" aria-label="Reconciliation summary">
+      <dl id="stats"></dl>
+    </section>
+
+    <section class="board wrap">
+      <div class="panel lines">
+        <div class="panel-head">
+          <h2><i class="ph ph-bank" aria-hidden="true"></i>Bank lines</h2>
+          <div class="exports">
+            <button class="btn small ghost" id="exp-recon" type="button" disabled><i class="ph ph-download-simple" aria-hidden="true"></i>reconciliation.csv</button>
+            <button class="btn small ghost" id="exp-review" type="button" disabled><i class="ph ph-download-simple" aria-hidden="true"></i>review_queue.csv</button>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table id="lines">
+            <colgroup><col class="c-line"><col><col class="c-amt"><col class="c-out"></colgroup>
+            <thead><tr><th scope="col">Line</th><th scope="col">Description</th><th scope="col" class="num">Amount</th><th scope="col">Outcome</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel trace">
+        <div class="panel-head">
+          <h2><i class="ph ph-robot" aria-hidden="true"></i>Agent trace</h2>
+          <span class="meta" id="trace-meta"></span>
+        </div>
+        <ol id="trace" class="trace-list"></ol>
+        <div class="empty" id="trace-empty">
+          <p><strong>Nothing has run yet.</strong> Replay the recorded run to watch the agent work through this file, or run it live.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="invoices wrap">
+      <div class="panel">
+        <div class="panel-head">
+          <h2><i class="ph ph-receipt" aria-hidden="true"></i>Invoices</h2>
+          <span class="meta" id="inv-meta"></span>
+        </div>
+        <div class="table-scroll">
+          <table id="invoices">
+            <thead><tr><th scope="col">Invoice</th><th scope="col">Customer</th><th scope="col" class="num">Total</th><th scope="col" class="num">Open</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="how wrap" id="how">
+      <h2>How it works</h2>
+      <div class="how-grid">
+        <div class="how-step">
+          <i class="ph ph-list-checks" aria-hidden="true"></i>
+          <h3>Rules first</h3>
+          <p>Lines with a matching invoice number, or a named customer with exactly one open invoice of that amount, are booked without a model call.</p>
+        </div>
+        <div class="how-step">
+          <i class="ph ph-robot" aria-hidden="true"></i>
+          <h3>Agent on the residue</h3>
+          <p>Claude gets seven tools: list, search, subset-sum search, reference FX rates, propose, flag, classify. It reads tool output, not the raw files.</p>
+        </div>
+        <div class="how-step wide">
+          <i class="ph ph-shield-check" aria-hidden="true"></i>
+          <h3>Every booking passes the gate</h3>
+          <p>The verifier recomputes the sum to the cent, checks the FX rate against a reference band, allows a fee only when a processor or wire is named and under a ceiling, requires an invoice number or customer name in the bank text, checks every quote, and rejects a name-only match when another invoice set fits equally. Rejections come back with a code the agent must act on.</p>
+          <ul class="codes" id="codes"></ul>
+        </div>
+      </div>
+      <p class="fine">Sample data is fictional: invented businesses, invoices and exchange rates. Recorded runs are real model outputs replayed through the live verifier, so every acceptance and rejection on screen is recomputed in your browser. <a href="samples/hollis/bank.csv">bank.csv</a>, <a href="samples/hollis/invoices.csv">invoices.csv</a> and <a href="samples/hollis/fx.csv">fx.csv</a> show the input format.</p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <span>Built for the Zyrelyx Global AI Hackathon, December 2026.</span>
+    <a href="https://github.com/lutimize/ledgerline" rel="noopener">github.com/lutimize/ledgerline</a>
+  </footer>
+</body>
+</html>

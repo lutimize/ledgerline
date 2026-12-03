@@ -1,0 +1,23 @@
+{
+  "name": "ledgerline",
+  "version": "1.0.0",
+  "description": "Ledgerline: a bank reconciliation agent that cannot book anything the ledger does not prove.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server/dev.js",
+    "test": "node --test test/*.test.js",
+    "samples": "node scripts/build-samples.mjs",
+    "eval": "node --env-file-if-exists=.env scripts/eval.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.8.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}

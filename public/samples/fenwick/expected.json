@@ -1,0 +1,66 @@
+{
+  "F01": {
+    "match": [
+      "FP-2101"
+    ]
+  },
+  "F02": {
+    "match": [
+      "FP-2102",
+      "FP-2103",
+      "FP-2104"
+    ]
+  },
+  "F03": {
+    "match": [
+      "FP-2105"
+    ]
+  },
+  "F04": {
+    "match": [
+      "FP-2108"
+    ],
+    "fee": true
+  },
+  "F05": {
+    "review": "ambiguous"
+  },
+  "F06": {
+    "match": [
+      "FP-2109"
+    ]
+  },
+  "F07": {
+    "match": [
+      "FP-2111"
+    ]
+  },
+  "F08": {
+    "review": "duplicate_payment"
+  },
+  "F09": {
+    "non_invoice": "tax_refund"
+  },
+  "F10": {
+    "match": [
+      "FP-2113"
+    ]
+  },
+  "F11": {
+    "review": "overpayment"
+  },
+  "F12": {
+    "match": [
+      "FP-2116"
+    ]
+  },
+  "F13": {
+    "review": "unknown_payer"
+  },
+  "F14": {
+    "non_invoice": "interest"
+  },
+  "F15": {
+    "outflow": true
+  }
+}

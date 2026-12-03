@@ -1,0 +1,16 @@
+[
+  {
+    "id": "hollis",
+    "title": "Hollis & Pine Studio, November 2026",
+    "note": "A design studio with a USD account and clients paying by transfer, card processor and international wire.",
+    "lines": 22,
+    "invoices": 22
+  },
+  {
+    "id": "fenwick",
+    "title": "Fenwick Print Co., December 2026 (held-out)",
+    "note": "A print shop. Written before prompt tuning and used only as a check that the agent was not fitted to the demo file.",
+    "lines": 15,
+    "invoices": 15
+  }
+]
